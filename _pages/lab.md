@@ -5,7 +5,7 @@ title: Lab
 heading: Humanity’s Last Line of Defense
 description: Even if AI outsmarts me, I’d still like to stay awake.
 nav: true
-nav_order: 3
+nav_order: 8
 ---
 
 <section class="hero">
