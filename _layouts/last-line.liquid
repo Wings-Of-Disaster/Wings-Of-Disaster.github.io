@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/last-line.css' | relative_url | bust_file_cache }}">
     <style>
       :root {
-        --home-width: {{ site.max_width }};
+        --home-content-width: calc({{ site.max_width }} - 30px);
       }
     </style>
     <link rel="alternate" type="application/atom+xml" title="Blog" href="{{ '/feed.xml' | relative_url }}">

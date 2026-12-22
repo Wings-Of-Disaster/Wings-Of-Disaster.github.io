@@ -153,7 +153,8 @@ html[data-theme="dark"] .poster .hero {
 }
 /* Match the home navbar and its 15px container gutters. */
 .site-header .site-bar {
-  width: min(calc(var(--home-width) - 30px), 100% - 62px);
+  width: calc(100% - 62px);
+  max-width: var(--home-content-width);
   gap: 0;
 }
 .site-header .atom svg {
@@ -241,6 +242,7 @@ html[data-theme="dark"] .poster .hero {
     height: 24px;
   }
   .site-header.menu-open nav {
+    max-height: calc(100svh - 3.55rem);
     padding-inline: 16px;
   }
 }
@@ -282,7 +284,7 @@ html[data-theme="dark"] .poster .hero {
 }
 .archive {
   width: calc(100% - 30px);
-  max-width: calc(var(--home-width) - 30px);
+  max-width: var(--home-content-width);
   padding-block: 48px 64px;
 }
 .archive h1,
