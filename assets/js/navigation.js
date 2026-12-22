@@ -23,5 +23,12 @@
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") setOpen(false);
   });
-  matchMedia("(max-width: 850px)").addEventListener("change", () => setOpen(false));
+  window.addEventListener("resize", () => {
+    if (isOpen() && !toggle.getClientRects().length) setOpen(false);
+  });
+  const search = header.querySelector("#site-search");
+  if (search && /Mac/.test(navigator.platform)) {
+    search.title = "Search (⌘ K)";
+    search.style.setProperty("--search-shortcut", '"⌘ k"');
+  }
 })();

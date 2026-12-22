@@ -270,6 +270,8 @@ body.fixed-top-nav {
   .site-header nav {
     display: none;
   }
+}
+@media (max-width: 991.98px) {
   .site-header.menu-open {
     background: var(--panel);
   }

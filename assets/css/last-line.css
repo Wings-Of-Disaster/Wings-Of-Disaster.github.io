@@ -26,6 +26,7 @@
   box-sizing: border-box;
 }
 body {
+  --nav-height: 3.55rem;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -150,6 +151,100 @@ html[data-theme="dark"] .poster .hero {
   transform: translateX(4px);
   background: var(--text);
 }
+/* Match the home navbar and its 15px container gutters. */
+.site-header .site-bar {
+  width: min(calc(var(--home-width) - 30px), 100% - 62px);
+  gap: 0;
+}
+.site-header .atom svg {
+  width: 31px;
+  height: 31px;
+}
+.site-header button svg {
+  width: 18px;
+  height: 18px;
+}
+.site-header nav {
+  font:
+    300 16px/1.5 Roboto,
+    sans-serif;
+}
+.site-tools {
+  gap: 0;
+  margin-right: 0;
+}
+@media (min-width: 992px) {
+  .site-header nav {
+    margin-left: auto;
+    gap: 0;
+  }
+  .site-header nav a {
+    height: 40px;
+    padding-inline: 8px;
+  }
+  .site-header nav a[aria-current] {
+    color: var(--accent);
+    font-weight: 400;
+    text-shadow: none;
+  }
+  .site-header nav a[aria-current]::after {
+    display: none;
+  }
+  .site-tools {
+    margin-left: 0;
+  }
+  .site-header #site-search {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    width: 74px;
+    font:
+      400 16px/1.5 Roboto,
+      sans-serif;
+  }
+  #site-search::before {
+    content: var(--search-shortcut, "ctrl k");
+  }
+  .site-header #light-toggle {
+    width: 32px;
+  }
+}
+/* MDB uses narrower link padding at its desktop breakpoint. */
+@media (width: 992px) {
+  .site-header nav a {
+    padding-inline: 6px;
+  }
+  .site-header #site-search {
+    width: 70px;
+  }
+}
+@media (max-width: 991.98px) {
+  .site-header .site-bar {
+    width: calc(100% - 32px);
+    gap: 12px;
+  }
+  .site-header .mobile-section {
+    display: inline-block;
+    border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding-left: 12px;
+    font-weight: 600;
+  }
+  .site-header nav {
+    display: none;
+  }
+  .site-header #menu-toggle {
+    display: grid;
+    width: 46px;
+  }
+  #menu-toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+  .site-header.menu-open nav {
+    padding-inline: 16px;
+  }
+}
+
 /* Reading and archive pages */
 .meta {
   display: flex;
@@ -186,7 +281,9 @@ html[data-theme="dark"] .poster .hero {
   transform: translateX(5px);
 }
 .archive {
-  padding-block: clamp(46px, 8vh, 82px) 64px;
+  width: calc(100% - 30px);
+  max-width: calc(var(--home-width) - 30px);
+  padding-block: 48px 64px;
 }
 .archive h1,
 .entry h2,
@@ -325,7 +422,7 @@ html[data-theme="dark"] .poster .hero {
   }
 }
 @media (max-width: 960px) {
-  .wrap {
+  .essay {
     width: 89%;
   }
   .poster .hero .wrap {
@@ -348,7 +445,9 @@ html[data-theme="dark"] .poster .hero {
   .motto i {
     width: 17px;
   }
-  .archive,
+  .archive {
+    padding-bottom: 42px;
+  }
   .essay {
     padding-block: 32px 42px;
     max-width: 520px;

@@ -16,9 +16,13 @@
   </head>
 
   <!-- Body -->
-  <body class="academic {% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% unless page.url == '/' %}academic {% endunless %}{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
-    {% include header.liquid %}
+    {% if page.url == '/' %}
+      {% include home-header.liquid %}
+    {% else %}
+      {% include header.liquid %}
+    {% endif %}
 
     <!-- Content -->
     <div class="container mt-5" role="main">

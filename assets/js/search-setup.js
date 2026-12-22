@@ -7,4 +7,7 @@ if (searchTheme === "dark") {
   ninjaKeys.classList.remove("dark");
 }
 
-document.getElementById("site-search")?.addEventListener("click", () => ninjaKeys.open());
+document.querySelector("#site-search, #search-toggle")?.addEventListener("click", () => {
+  if (document.querySelector("#navbarNav.show")) $("#navbarNav").collapse("hide");
+  ninjaKeys.open();
+});
