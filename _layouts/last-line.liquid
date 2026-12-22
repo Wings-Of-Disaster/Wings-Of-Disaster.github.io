@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ page.heading | default: page.title | escape }}
+      · Last Line Lab
+    </title>
+    <meta name="description" content="{{ page.description | escape }}">
+    {% if page.url == '/lab/' %}
+      <meta name="theme-color" content="#0b1011">
+    {% else %}
+      <script>
+        const root = document.documentElement;
+        try {
+          root.dataset.reader = localStorage.getItem('last-line-reader') || '';
+        } catch {}
+        if (!root.dataset.reader) root.dataset.reader = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      </script>
+    {% endif %}
+    <meta property="og:title" content="{{ page.heading | default: page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ '/assets/img/last-line.webp' | absolute_url }}">
+    <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="{{ '/assets/img/last-line.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/last-line.css' | relative_url }}">
+    <link rel="alternate" type="application/atom+xml" title="Last Line Lab" href="{{ '/feed.xml' | relative_url }}">
+  </head>
+  <body
+    id="top"
+    {% if page.url == '/lab/' %}
+      class="poster"
+    {% endif %}
+  >
+    <header class="mast">
+      <div class="wrap">
+        <a class="brand" href="{{ '/lab/' | relative_url }}">
+          <img src="{{ '/assets/img/last-line.svg' | relative_url }}" width="32" height="36" alt="">
+          Last Line Lab
+        </a>
+        <nav aria-label="Main navigation">
+          <a
+            href="{{ '/lab/' | relative_url }}"
+            {% if page.url == '/lab/' %}
+              aria-current="page"
+            {% endif %}
+            >Lab</a
+          >
+          <a
+            href="{{ '/blog/' | relative_url }}"
+            {% if page.url contains '/blog/' %}
+              aria-current="page"
+            {% endif %}
+            >Blog</a
+          >
+          <a class="home" href="{{ '/' | relative_url }}">Home ↗</a>
+          {% unless page.url == '/lab/' %}
+            <button class="theme" type="button" aria-label="Dark mode" hidden>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none">
+                <path class="moon" d="M21 14A9.4 9.4 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z"/>
+                <g class="sun" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="4.6"/>
+                  <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M20 20l-1.6-1.6M4 20l1.6-1.6M20 4l-1.6 1.6"/>
+                </g>
+              </svg>
+            </button>
+          {% endunless %}
+        </nav>
+      </div>
+    </header>
+    <main>
+      {{ content }}
+    </main>
+    {% unless page.url == '/lab/' %}
+      <footer class="wrap">
+        <span>© {{ site.time | date: '%Y' }} Last Line Lab</span>
+      </footer>
+      <script>
+        const themeButton = document.querySelector('.theme');
+        themeButton.hidden = false;
+        themeButton.setAttribute('aria-pressed', root.dataset.reader === 'dark');
+        themeButton.addEventListener('click', () => {
+          const dark = root.dataset.reader !== 'dark';
+          root.dataset.reader = dark ? 'dark' : 'light';
+          themeButton.setAttribute('aria-pressed', dark);
+          try {
+            localStorage.setItem('last-line-reader', root.dataset.reader);
+          } catch {}
+        });
+      </script>
+    {% endunless %}
+  </body>
+</html>
