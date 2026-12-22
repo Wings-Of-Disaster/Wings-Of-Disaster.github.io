@@ -16,13 +16,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-lab",
-          title: "Lab",
-          description: "Even if AI outsmarts me, I’d still like to stay awake.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/lab/";
-          },
         },{id: "nav-blog",
           title: "Blog",
           description: "A few things I want to think through for myself.",
@@ -50,6 +43,13 @@ ninja.data = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/miscellaneous/";
+          },
+        },{id: "nav-lab",
+          title: "Lab",
+          description: "Even if AI outsmarts me, I’d still like to stay awake.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/lab/";
           },
         },{id: "post-today-i-founded-last-line-lab",
         
