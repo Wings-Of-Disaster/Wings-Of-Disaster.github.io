@@ -26,7 +26,7 @@ nav_order: 4
           </div>
           <h2>{{ post.title | escape }}</h2>
           {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
-          <span class="text-link">Read <span aria-hidden="true">→</span></span>
+          <span class="text-link">Read article <span aria-hidden="true">→</span></span>
         </div>
       </a>
     </article>

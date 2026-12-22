@@ -21,7 +21,10 @@ nav_order: 8
     <use href="#wings" transform="translate(146 29) rotate(-5) scale(.6)"/>
   </svg>
   <div class="wrap">
-    <p class="motto">Stay awake</p>
+    <p class="motto">
+      <img src="{{ '/assets/img/last-line.svg' | relative_url }}" width="22" height="25" alt="">
+      Last Line Lab <i aria-hidden="true"></i> Stay awake
+    </p>
     <h1>Humanity’s Last<br>Line <em>of</em> Defense<span>.</span></h1>
     <a class="button" href="{% post_url 2026-12-22-last-line %}">
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">

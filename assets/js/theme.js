@@ -1,15 +1,8 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle through light, dark, and system theme settings.
+// Switch the visible theme. System mode remains available through search.
 let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
-  }
+  setThemeSetting(determineComputedTheme() === "dark" ? "light" : "dark");
 };
 
 // Change the theme setting and apply the theme.
@@ -91,6 +84,7 @@ let applyTheme = () => {
 };
 
 let setHighlight = (theme) => {
+  if (!document.getElementById("highlight_theme_light")) return;
   if (theme == "dark") {
     document.getElementById("highlight_theme_light").media = "none";
     document.getElementById("highlight_theme_dark").media = "";

@@ -4,7 +4,7 @@ layout: last-line
 <article class="essay wrap">
   <header>
     <div class="meta">
-      <a class="back" href="{{ '/blog/' | relative_url }}">← Blog</a>
+      <a class="back" href="{{ '/blog/' | relative_url }}">← All posts</a>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time>
       <span>{% include reading-time.liquid post=page %}</span>
     </div>
@@ -18,7 +18,9 @@ layout: last-line
   <div class="prose">
     {{ content }}
     <div class="end">
-      <a class="text-link" href="{{ '/lab/' | relative_url }}">Last Line Lab <span aria-hidden="true">→</span></a>
+      {% if page.lab_link %}
+        <a class="text-link" href="{{ '/lab/' | relative_url }}">Visit Last Line Lab <span aria-hidden="true">→</span></a>
+      {% endif %}
       <a href="#top" aria-label="Back to top">↑</a>
     </div>
   </div>
